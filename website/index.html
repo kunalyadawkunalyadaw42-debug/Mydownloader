@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1565C0" />
+  <title>My Downloader v1.2 — Official Release APK</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f5fc;
+      --text: #0f172a;
+      --muted: #526075;
+      --border: #dde6f2;
+      --primary: #1565c0;
+      --primary-hover: #0f52a3;
+      --accent: #01875f;
+      --accent-soft: #e6f4ea;
+      --accent-text: #0b6b4b;
+      --badge-bg: #eaf2fd;
+      --badge-text: #1558b0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-alt: #19243d;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #253352;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --accent-text: #34d399;
+        --badge-bg: rgba(59, 130, 246, 0.16);
+        --badge-text: #93c5fd;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Hero */
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(21, 101, 192, 0.25);
+      background: linear-gradient(180deg, #5ba8f7 0%, #1565c0 100%);
+      object-fit: cover;
+    }
+
+    .hero-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .dev-tag {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 10px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Download CTA */
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #01875f 0%, #0b9d6e 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.22);
+    }
+
+    .download-sub {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Feedback banner / progress */
+    .toast-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .toast-banner.visible {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(127, 150, 185, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .feature-wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .feature-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    /* Install Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="card">
+      <div class="hero-top">
+        <img class="app-icon" src="icon.png" alt="My Downloader App Icon" />
+        <div class="hero-meta">
+          <h1 class="app-title">My Downloader</h1>
+          <p class="dev-tag">MyDownloader Mobile</p>
+          <span class="verified-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+            </svg>
+            Verified Release APK
+          </span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div>
+          <div class="stat-val">v1.2</div>
+          <div class="stat-label">Latest Version</div>
+        </div>
+        <div>
+          <div class="stat-val">4.65 MB</div>
+          <div class="stat-label">APK Size</div>
+        </div>
+        <div>
+          <div class="stat-val">Android 8.0+</div>
+          <div class="stat-label">Compatibility</div>
+        </div>
+      </div>
+
+      <a id="downloadBtn" class="download-btn" href="MyDownloader.apk" download="MyDownloader.apk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download APK (4.65 MB)
+      </a>
+
+      <p class="download-sub">Package: com.example.mydownloader &bull; Signed Release Build (v1.2)</p>
+
+      <div id="downloadToast" class="toast-banner" role="status" aria-live="polite">
+        <div id="downloadToastText">Downloading MyDownloader.apk...</div>
+        <div class="progress-track">
+          <div id="downloadProgressBar" class="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section class="card">
+      <h2 class="section-title">What's Included</h2>
+      <div class="features-grid">
+        <div class="feature-item feature-wide">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feature-title">6 Search Engines + Universal SafeSearch</div>
+            <div class="feature-desc">Switch instantly between Google, Brave, DuckDuckGo, Bing, Ecosia, and Yahoo with Off / Moderate / Strict SafeSearch sync.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feature-title">Built-in Ad &amp; Redirect Blocker</div>
+            <div class="feature-desc">Blocks popup ads, floating promo overlays, and unwanted redirects.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feature-title">Chrome-Style Multi-Tab &amp; Bookmarks</div>
+            <div class="feature-desc">Open live tabs, jump between pages, and keep saved bookmarks persistently.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feature-title">Fast Video &amp; Instant MP3 Downloader</div>
+            <div class="feature-desc">High-speed parallel fetching, HD MediaMuxer merging, and native C MP3 conversion.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feature-title">Draggable Floating Download Button</div>
+            <div class="feature-desc">Drag the download button anywhere on screen so it never covers page controls.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Install Guide -->
+    <section class="card">
+      <h2 class="section-title">How to Install (3 Easy Steps)</h2>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Tap Download APK</div>
+            <div class="step-desc">Tap the green <strong>Download APK (4.65 MB)</strong> button above to save <code>MyDownloader.apk</code> to your device.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Open File from Notification</div>
+            <div class="step-desc">When the download finishes, tap the notification bar or open <code>MyDownloader.apk</code> from your Downloads folder.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Allow Unknown Sources &amp; Install</div>
+            <div class="step-desc">If Android prompts you, enable <strong>&ldquo;Install from Unknown Sources&rdquo;</strong> for your browser/files app, then tap <strong>Install</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      My Downloader v1.2 &bull; Android 8.0+ (minSdk 26) &bull; Direct Offline-Ready APK Bundle
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("downloadBtn");
+      var toast = document.getElementById("downloadToast");
+      var toastText = document.getElementById("downloadToastText");
+      var bar = document.getElementById("downloadProgressBar");
+      var timer = null;
+
+      if (!btn || !toast || !bar) return;
+
+      btn.addEventListener("click", function () {
+        if (timer) clearInterval(timer);
+        toast.classList.add("visible");
+        toastText.textContent = "Downloading MyDownloader.apk...";
+        bar.style.width = "18%";
+
+        var pct = 18;
+        timer = setInterval(function () {
+          pct = Math.min(100, pct + 22);
+          bar.style.width = pct + "%";
+          if (pct >= 100) {
+            clearInterval(timer);
+            toastText.textContent = "Download started! Check your notification bar to install MyDownloader.apk.";
+          }
+        }, 280);
+      });
+    })();
+  </script>
+</body>
+</html>

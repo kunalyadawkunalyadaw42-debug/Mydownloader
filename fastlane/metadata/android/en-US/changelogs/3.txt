@@ -1,0 +1,5 @@
+- Added DuckDuckGo, Bing, Ecosia, and Yahoo search engines alongside Google and Brave Search
+- Added Universal SafeSearch (Off, Moderate, Strict) synced across search URLs and cookies
+- Added Chrome-style Multi-Tab Switcher and persistent Bookmarks
+- Enhanced ad/floating promo blocker, clean Back navigation, and native C LAME MP3 encoding
+- Added WebView renderer crash recovery and F-Droid reproducibility hardening

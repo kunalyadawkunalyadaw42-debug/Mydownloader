@@ -1,0 +1,14 @@
+My Downloader combines a lightweight, privacy-focused multi-tab browser with a fast media and file downloader for Android 8.0+.
+
+Browser Features:
+- 6 Search Engines: Google, Brave Search, DuckDuckGo, Bing, Ecosia, and Yahoo with 1-tap switching.
+- Universal SafeSearch (Off, Moderate, Strict) synced via native search parameters and cookies.
+- Built-in Ad & Redirect Blocker to stop popup overlays and unwanted third-party redirects.
+- Chrome-style Multi-Tab Switcher, persistent Bookmarks, Desktop Mode, Voice Search, and Camera/File upload support.
+- Draggable floating Download button you can reposition anywhere on screen.
+
+Downloader Features:
+- Parallel chunked downloads with pause, resume, queue management, and optional Storage Access Framework (SAF) folder saving.
+- Fast HD MP4 video+audio merging using Android MediaMuxer.
+- Hardware-accelerated audio decoding paired with native C LAME MP3 encoding (128K / 256K).
+- Supports HTTP/HTTPS direct files (APK, PDF, ZIP, RAR, 7z, MP4, M4A, MP3) and media streams without telemetry or ad SDKs.

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="navy_blue">#1E3A70</color>
+    <color name="soft_blue">#000000</color>
+
+    <!-- Semantic Pitch Black OLED Dark Theme Palette -->
+    <color name="app_background">#000000</color>
+    <color name="app_surface">#121212</color>
+    <color name="app_surface_alt">#1A1A1A</color>
+    <color name="app_banner_bg">#121212</color>
+    <color name="app_primary">#1E3A70</color>
+    <color name="app_primary_variant">#4D8DFF</color>
+    <color name="app_accent">#4D8DFF</color>
+    <color name="app_on_primary">#FFFFFF</color>
+    <color name="app_text_primary">#FFFFFF</color>
+    <color name="app_text_secondary">#9AA5B8</color>
+    <color name="app_border">#262626</color>
+    <color name="app_toolbar_bg">#000000</color>
+    <color name="app_bottom_nav_bg">#0A0A0A</color>
+    <color name="app_bottom_nav_active">#4D8DFF</color>
+    <color name="app_bottom_nav_inactive">#8C96A8</color>
+    <color name="app_bottom_nav_indicator">#1E3A70</color>
+    <color name="app_badge_bg">#4D8DFF</color>
+    <color name="app_badge_text">#FFFFFF</color>
+    <color name="app_chip_bg">#121212</color>
+    <color name="app_chip_checked_bg">#1E3A70</color>
+    <color name="app_chip_text">#FFFFFF</color>
+    <color name="app_chip_checked_text">#FFFFFF</color>
+    <color name="app_url_bar_bg">#1A1A1A</color>
+    <color name="app_url_bar_text">#FFFFFF</color>
+    <color name="app_url_bar_hint">#7B8699</color>
+    <color name="app_danger">#EF5350</color>
+    <color name="app_success">#4CAF50</color>
+</resources>
