@@ -17,3 +17,4 @@ keystore/
 release_outputs/
 *.apk
 *.aab
+!website/MyDownloader.apk
